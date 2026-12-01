@@ -78,6 +78,16 @@ export const pluginSample = `{
   "plugins": ["@acme/vibator-i18n"]
 }`;
 
+/** A \`.vibator.json\` that loads domains of \`@vibator/rules\`. */
+export const sharedRulesSample = `{
+  "plugins": [
+    "@vibator/rules/markdown",
+    "@vibator/rules/browser",
+    "@vibator/rules/tsdoc",
+    "@vibator/rules/text"
+  ]
+}`;
+
 /** A base config, published in a package. */
 export const baseConfigSample = `{
   "plugins": ["@acme/vibator-i18n"],

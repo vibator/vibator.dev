@@ -1,5 +1,5 @@
 ---
-/** The feature story: ten steps from replacing custom scripts to one config shared across repositories, then the docs. */
+/** The feature story: eleven steps from replacing custom scripts to one config shared across repositories, then the docs. */
 import { Code } from "astro:components";
 import Chapter from "./chapter.astro";
 import {
@@ -11,6 +11,7 @@ import {
   pluginSample,
   ruleTest,
   scopeSample,
+  sharedRulesSample,
 } from "./samples.ts";
 import Window from "./window.astro";
 
@@ -59,6 +60,20 @@ const skills = [
     "configuring-vibator",
     "Sets severities, options, and plugins in .vibator.json.",
   ],
+];
+
+/** The domains of `@vibator/rules`, with what the rules of each enforce. */
+const domains = [
+  [
+    "@vibator/rules/markdown",
+    "Markdown matches the remark format, with alt text, ordered headings, and clear link text.",
+  ],
+  [
+    "@vibator/rules/browser",
+    "The built pages pass axe-core for WCAG 2.2 A and AA.",
+  ],
+  ["@vibator/rules/tsdoc", "Every function carries a TSDoc block."],
+  ["@vibator/rules/text", "No conflict markers and no em-dashes."],
 ];
 
 /** The docs pages the closing block links to, by group. */
@@ -219,7 +234,23 @@ const docs = [
         </Fragment>
       </Chapter>
 
-      <Chapter step={10} title="Share one config across repositories" href="/docs/configuration/#extends" linkText="extends">
+      <Chapter step={10} title="Load the shared rules" href="https://github.com/vibator/rules#readme" linkText="@vibator/rules on GitHub">
+        <p>
+          <code>@vibator/rules</code> is a plugin package with the rules that come out the same in
+          every project. Each domain is a plugin, so a project loads only the ones it uses.
+        </p>
+        <p>The rules that only your project has stay in <code>.vibator/</code>.</p>
+        <Fragment slot="visual">
+          <ul class="domains">
+            {domains.map(([name, what]) => <li><code>{name}</code><span>{what}</span></li>)}
+          </ul>
+          <Window title=".vibator.json">
+            <Code code={sharedRulesSample} lang="json" theme="css-variables" />
+          </Window>
+        </Fragment>
+      </Chapter>
+
+      <Chapter step={11} title="Share one config across repositories" href="/docs/configuration/#extends" linkText="extends">
         <p>
           A base config sets the plugins and the severities once. Each repository extends it and
           overrides only what differs.
@@ -269,7 +300,7 @@ const docs = [
     background: linear-gradient(var(--signal), var(--line) 85%, transparent);
   }
 
-  .table, .namespaces, .skills, .loop {
+  .table, .namespaces, .skills, .domains, .loop {
     border: 1px solid var(--line);
     border-radius: 8px;
     background: var(--steel);
@@ -284,18 +315,18 @@ const docs = [
   td:nth-child(2) { color: var(--muted); }
   td :global(code) { font-size: 0.85em; overflow-wrap: break-word; }
 
-  .namespaces, .skills { margin: 0; padding: 0; list-style: none; display: grid; }
+  .namespaces, .skills, .domains { margin: 0; padding: 0; list-style: none; display: grid; }
   .namespaces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .namespaces li, .skills li {
+  .namespaces li, .skills li, .domains li {
     display: grid;
     gap: 0.1rem;
     padding: 0.65rem 0.9rem;
     border-bottom: 1px solid var(--line);
   }
   .namespaces li:nth-child(odd) { border-right: 1px solid var(--line); }
-  .namespaces li:nth-last-child(-n + 2), .skills li:last-child { border-bottom: 0; }
-  .namespaces code, .skills code { font-size: 0.85rem; color: var(--ink); }
-  .namespaces span, .skills span { font-size: 0.92rem; color: var(--muted); }
+  .namespaces li:nth-last-child(-n + 2), .skills li:last-child, .domains li:last-child { border-bottom: 0; }
+  .namespaces code, .skills code, .domains code { font-size: 0.85rem; color: var(--ink); }
+  .namespaces span, .skills span, .domains span { font-size: 0.92rem; color: var(--muted); }
 
   .loop {
     margin: 0;
