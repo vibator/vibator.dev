@@ -1,5 +1,5 @@
 ---
-/** The feature story: eleven steps from replacing custom scripts to one config shared across repositories, then the docs. */
+/** The feature story: ten steps from replacing custom scripts to one config shared across repositories, then the rules we share as an example, then the docs. */
 import { Code } from "astro:components";
 import Chapter from "./chapter.astro";
 import {
@@ -234,23 +234,7 @@ const docs = [
         </Fragment>
       </Chapter>
 
-      <Chapter step={10} title="Load the shared rules" href="https://github.com/vibator/rules#readme" linkText="@vibator/rules on GitHub">
-        <p>
-          <code>@vibator/rules</code> is a plugin package with the rules that come out the same in
-          every project. Each domain is a plugin, so a project loads only the ones it uses.
-        </p>
-        <p>The rules that only your project has stay in <code>.vibator/</code>.</p>
-        <Fragment slot="visual">
-          <ul class="domains">
-            {domains.map(([name, what]) => <li><code>{name}</code><span>{what}</span></li>)}
-          </ul>
-          <Window title=".vibator.json">
-            <Code code={sharedRulesSample} lang="json" theme="css-variables" />
-          </Window>
-        </Fragment>
-      </Chapter>
-
-      <Chapter step={11} title="Share one config across repositories" href="/docs/configuration/#extends" linkText="extends">
+      <Chapter step={10} title="Share one config across repositories" href="/docs/configuration/#extends" linkText="extends">
         <p>
           A base config sets the plugins and the severities once. Each repository extends it and
           overrides only what differs.
@@ -266,6 +250,26 @@ const docs = [
         </Fragment>
       </Chapter>
     </div>
+
+    <section class="example" aria-labelledby="example-title">
+      <div class="example-text">
+        <h2 id="example-title">Rules we share as an example</h2>
+        <p>vibator ships no rules. You write the rules your project needs.</p>
+        <p>
+          <code>@vibator/rules</code> holds rules we wrote for our own projects, published as plugins.
+          Read them as examples, or load the domains that fit your project.
+        </p>
+        <a class="more" href="https://github.com/vibator/rules#readme">@vibator/rules on GitHub</a>
+      </div>
+      <div class="example-visual">
+        <ul class="domains">
+          {domains.map(([name, what]) => <li><code>{name}</code><span>{what}</span></li>)}
+        </ul>
+        <Window title=".vibator.json">
+          <Code code={sharedRulesSample} lang="json" theme="css-variables" />
+        </Window>
+      </div>
+    </section>
 
     <div class="docs">
       <div class="docs-text">
@@ -356,6 +360,35 @@ const docs = [
   .loop code { font-size: 0.95rem; font-weight: 700; color: var(--ink); }
   .loop span { font-size: 0.9rem; color: var(--muted); }
 
+  /* The example sits after the steps, off the rail, in the same two columns as a step. */
+  .example {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 5rem;
+    padding-top: 4rem;
+    border-top: 1px solid var(--line);
+  }
+  .example-text p { margin: 0.9rem 0 0; color: var(--muted); max-width: 34rem; }
+  .example-text p code {
+    font-size: 0.85em;
+    color: var(--ink);
+    background: var(--steel-deep);
+    padding: 0.05em 0.35em;
+    border-radius: 4px;
+  }
+  .example .more {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .example-visual { min-width: 0; display: grid; gap: 1rem; }
+
   .where { text-decoration: underline; text-underline-offset: 3px; }
   .bad { color: var(--signal-text); }
   .dim { color: var(--muted); }
@@ -378,6 +411,7 @@ const docs = [
   @media (max-width: 960px) {
     .story { padding-block: 3.5rem 3rem; }
     .chapters::before { left: calc(1rem - 1px); }
+    .example { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin-bottom: 3.5rem; padding-top: 3rem; }
     .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 1.75rem; }
     .docs-text { grid-column: 1 / -1; }
   }
