@@ -37,22 +37,22 @@
     "rules": "bun --bun vibator"
   },
   "dependencies": {
-    "@astrojs/markdown-satteri": "0.4.10",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/markdown-satteri": "0.5.1",
+    "@astrojs/sitemap": "3.7.8",
     "@fontsource-variable/overpass": "5.3.1",
     "@fontsource/jetbrains-mono": "5.3.1",
-    "astro": "7.4.14",
-    "satteri": "0.11.7"
+    "astro": "7.5.3",
+    "satteri": "0.12.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.12",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "axe-core": "^4.14.1",
     "husky": "^9.1.7",
-    "knip": "^6.55.0",
+    "knip": "^6.58.0",
     "pagefind": "1.6.0",
-    "playwright": "^1.65.2",
+    "playwright": "^1.66.1",
     "remark": "^15.0.1",
     "remark-cli": "^12.0.1",
     "remark-frontmatter": "^5.0.0",
